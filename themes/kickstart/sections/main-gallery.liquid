@@ -1,0 +1,36 @@
+{% assign gallery = galleries[section.gallery_name] %}
+{% if gallery %}
+  <section class="hero-wrap">
+    <div class="hero">
+    {% for item in gallery.items %}
+      <div class="hero-slide">
+        <img src="{{ item.image.original }}" alt="{{ item.title | default: item.image.file_name | escape }}">
+        {% if item.title != blank or item.description != blank or item.url != blank %}
+          <div class="hero-caption">
+            {% if item.title != blank %}<h2>{{ item.title | t }}</h2>{% endif %}
+            {% if item.description != blank %}<p>{{ item.description | t }}</p>{% endif %}
+            {% if item.url != blank %}<a class="button" href="{{ item.url }}" target="{{ item.target }}"{% if item.target == '_blank' %} rel="noopener"{% endif %}>{{ section.link_text | default: 'links.view_more' | t }}</a>{% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+    </div>
+    {% if gallery.items.size > 1 %}
+      <button class="hero-arrow prev" aria-label="{{ 'titles.previous' | t }}" onclick="this.parentNode.firstElementChild.scrollBy({ left: -this.parentNode.clientWidth, behavior: 'smooth' })">&#8249;</button>
+      <button class="hero-arrow next" aria-label="{{ 'titles.next' | t }}" onclick="this.parentNode.firstElementChild.scrollBy({ left: this.parentNode.clientWidth, behavior: 'smooth' })">&#8250;</button>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Hero gallery",
+      "name_es": "Galería principal",
+      "options": {
+        "gallery_name": { "label": "Gallery", "label_es": "Galería", "type": "gallery_slug" },
+        "link_text": { "label": "Button text", "label_es": "Texto del botón", "type": "string", "default": "Ver más" }
+      }
+    }
+  }
+{% endschema %}

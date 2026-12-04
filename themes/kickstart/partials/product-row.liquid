@@ -1,0 +1,10 @@
+{% assign row_limit = limit | default: 4 %}
+<section class="section container">
+  <h2>{{ heading | t }}</h2>
+  {% if description != blank %}<p>{{ description }}</p>{% endif %}
+  <div class="products product-grid{% if carousel %} carousel{% endif %}">
+    {% for product in items limit: row_limit %}
+      {% include_partial 'product-card' %}
+    {% endfor %}
+  </div>
+</section>

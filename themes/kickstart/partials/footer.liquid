@@ -1,0 +1,41 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-columns">
+      {% assign footer_menu = menus[footer.menu] %}
+      {% if footer_menu %}
+        <div>
+          <h4>{{ footer_menu.title }}</h4>
+          <ul>
+            {% for link in footer_menu.links %}
+              <li><a href="{{ link.url }}" target="{{ link.target }}">{{ link.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if footer.contact_email != blank or footer.contact_phone != blank or footer.address != blank %}
+        <div>
+          <h4>{{ 'footer.contact' | t }}</h4>
+          <ul>
+            {% if footer.contact_email != blank %}<li><a href="mailto:{{ footer.contact_email }}">{{ footer.contact_email }}</a></li>{% endif %}
+            {% if footer.contact_phone != blank %}<li><a href="tel:{{ footer.contact_phone | remove: ' ' }}">{{ footer.contact_phone }}</a></li>{% endif %}
+            {% if footer.address != blank %}<li>{{ footer.address }}</li>{% endif %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if footer.instagram_account != blank or footer.facebook_page != blank or footer.whatsapp_number != blank %}
+        <div>
+          <h4>{{ 'footer.follow' | t }}</h4>
+          <ul>
+            {% if footer.instagram_account != blank %}<li><a href="https://instagram.com/{{ footer.instagram_account }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+            {% if footer.facebook_page != blank %}<li><a href="https://facebook.com/{{ footer.facebook_page }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+            {% if footer.whatsapp_number != blank %}<li><a href="https://wa.me/{{ footer.whatsapp_number }}" target="_blank" rel="noopener">WhatsApp</a></li>{% endif %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+
+    <p class="copyright">&copy; {{ shop.name }}</p>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+{% if section.form_name != blank %}
+  {% assign form = forms[section.form_name] %}
+  {% if form %}
+    <section class="section container narrow">
+      <h2>{{ section.title | default: form.title }}</h2>
+      {% if section.show_body %}<div class="entry">{{ form.body }}</div>{% endif %}
+      {% embed_form form %}
+      <script>Bolder.load('RutFormatter', { selector: '.rut-input' });</script>
+    </section>
+  {% endif %}
+{% endif %}
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Embedded form",
+      "name_es": "Formulario embebido",
+      "options": {
+        "form_name": { "label": "Form", "label_es": "Formulario", "type": "form_slug", "default": "contact" },
+        "title": { "label": "Title", "label_es": "Título", "type": "string" },
+        "show_body": { "label": "Show form text", "label_es": "Mostrar texto del formulario", "type": "boolean", "default": true }
+      }
+    }
+  }
+{% endschema %}

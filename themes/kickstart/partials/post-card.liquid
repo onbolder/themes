@@ -1,0 +1,9 @@
+<article class="post-card">
+  {% if post.has_cover_image %}{% assign card_image = post.cover_image %}{% else %}{% assign card_image = post.images.first %}{% endif %}
+  {% if card_image %}
+    <a href="{{ post.url }}"><img src="{{ card_image | resize: '600x' }}" alt="" loading="lazy"></a>
+  {% endif %}
+  <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+  <p class="muted">{{ post.published_on | date: '%d/%m/%Y' }}</p>
+  {% if post.description != blank %}<p>{{ post.description }}</p>{% endif %}
+</article>

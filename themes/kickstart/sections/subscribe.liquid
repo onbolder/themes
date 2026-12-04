@@ -1,0 +1,25 @@
+<section class="section callout">
+  <div class="container narrow">
+    {% if section.title != blank %}<h2>{{ section.title | t }}</h2>{% endif %}
+    {% if section.description != blank %}<p>{{ section.description | t }}</p>{% endif %}
+    {% if section.register_tags != blank %}
+      {% subscribe_form 'Inscribirme' with tags section.register_tags %}
+    {% else %}
+      {% subscribe_form %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Subscribe form",
+      "name_es": "Formulario de suscripción",
+      "options": {
+        "title": { "label": "Title", "label_es": "Título", "type": "string", "default": "Suscríbete a nuestro newsletter" },
+        "description": { "label": "Description", "label_es": "Descripción", "type": "string", "default": "Inscríbete para recibir ofertas y novedades de productos." },
+        "register_tags": { "label": "Tags to choose from (comma separated)", "label_es": "Etiquetas a elegir (separadas por coma)", "type": "string" }
+      }
+    }
+  }
+{% endschema %}

@@ -1,0 +1,31 @@
+{% assign collection = collections[section.collection_name] %}
+{% if collection and collection.has_products %}
+  <section class="section container">
+    <div class="section-heading">
+      <h2>{{ section.title | default: collection.title }}</h2>
+      <a href="{{ collection.url }}">{{ 'links.view_all' | t }}</a>
+    </div>
+
+    {% assign num_items = section.num_items | default: 8 | plus: 0 %}
+    <div class="products product-grid{% if section.carousel %} carousel{% endif %}">
+      {% for product in collection.products limit: num_items %}
+        {% include_partial 'product-card' %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Product list",
+      "name_es": "Listado de productos",
+      "options": {
+        "collection_name": { "label": "Collection", "label_es": "Colección", "type": "collection_slug" },
+        "title": { "label": "Title", "label_es": "Título", "type": "string" },
+        "num_items": { "label": "Number of products", "label_es": "Número de productos", "type": "integer", "default": 8, "min": 1, "max": 24 },
+        "carousel": { "label": "Scroll sideways", "label_es": "Desplazar hacia el lado", "type": "boolean", "default": false }
+      }
+    }
+  }
+{% endschema %}

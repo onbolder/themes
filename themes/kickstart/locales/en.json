@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "account": "My account",
+    "delivery": "Delivery"
+  },
+  "titles": {
+    "search": "Search"
+  },
+  "links": {
+    "view_all": "View all",
+    "view_products": "View products",
+    "view_more": "View more"
+  },
+  "footer": {
+    "contact": "Contact",
+    "follow": "Follow us"
+  },
+  "sort": {
+    "label": "Sort by",
+    "relevance": "Relevance",
+    "name": "Name",
+    "price_asc": "Price: low to high",
+    "price_desc": "Price: high to low"
+  },
+  "products": {
+    "none": "No products available."
+  },
+  "product": {
+    "attributes": "Features",
+    "files": "Files",
+    "similar": "Customers also viewed",
+    "related": "You may also like",
+    "multiple": "Sold in multiples of %{units}"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "body": "The link you followed does not exist."
+  },
+  "maintenance": {
+    "message": "We're updating our site. Check back soon!"
+  }
+}

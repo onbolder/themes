@@ -1,0 +1,5 @@
+<div class="container">
+  <h1>{{ resource.name }}</h1>
+  {% assign products = resource.products %}
+  {% include_partial 'product-list' %}
+</div>

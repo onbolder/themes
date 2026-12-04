@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% current_description %}">
+  <title>{% current_title %} - {{ shop.name }}</title>
+  {% bolder_header 'v2' %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  {{ 'css/theme.css' | public_url | stylesheet_tag }}
+</head>
+<body id="{{ template }}">
+
+  {% if widgets.infobar.enabled %}
+    {% global_component 'infobar' %}
+  {% endif %}
+
+  {% if widgets.supernav.enabled %}
+    {% global_component 'supernav' %}
+  {% else %}
+    {% include_partial 'header' %}
+  {% endif %}
+
+  <main>
+    {% render_content %}
+  </main>
+
+  {% include_partial 'footer' %}
+
+  {% bolder_footer 'v2' %}
+
+  <script>
+    Bolder.load('CartUnits');
+    {% if template != 'cart' %}
+    Bolder.load('CartModal', {
+      cartLinkSelector: '{% if widgets.supernav.enabled %}.view-cart{% else %}.cart-link{% endif %}',
+      {% if cart_settings.table_version %}cartTableComponent: 'cart-table-{{ cart_settings.table_version }}',{% endif %}
+      maxUnits: {{ cart_settings.max_quantity_per_product | default: 100 }},
+      slideOut: {% if cart_settings.modal_type == 'slideout' %}true{% else %}false{% endif %},
+      preCheckoutSuggestions: {{ cart_settings.suggest_products_before_checkout | default: false }},
+      afterAddingShow: '{{ cart_settings.after_adding_show | default: 'toast' }}'
+      {% if cart_settings.after_adding_show == 'suggestions' %}, whenNoItemSuggestionsShow: '{{ cart_settings.when_no_item_suggestions_show | default: 'toast' }}'{% endif %}
+    });
+    {% endif %}
+  </script>
+</body>
+</html>

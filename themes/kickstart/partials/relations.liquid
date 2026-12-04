@@ -1,0 +1,11 @@
+{% for relation in resource.relations %}
+  {% if relation.has_products %}
+    {% include_partial 'product-row' with heading:relation.name, description:relation.description, items:relation.products, limit:24, carousel:true %}
+  {% elsif relation.type == 'post' %}
+    <section class="section container">
+      <h2>{{ relation.name }}</h2>
+      {% assign post = relation.object %}
+      <div class="post-grid">{% include_partial 'post-card' %}</div>
+    </section>
+  {% endif %}
+{% endfor %}

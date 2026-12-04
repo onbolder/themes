@@ -1,0 +1,20 @@
+<section class="section callout">
+  <div class="container narrow">
+    {% include_partial 'section-text' with title:section.title, text:section.text, link_url:section.link_url, link_text:section.link_text %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Call to action",
+      "name_es": "Llamado a la acción",
+      "options": {
+        "title": { "label": "Title", "label_es": "Título", "type": "string" },
+        "text": { "label": "Text", "label_es": "Texto", "type": "textarea" },
+        "link_url": { "label": "Button URL", "label_es": "URL del botón", "type": "string", "default": "/products" },
+        "link_text": { "label": "Button text", "label_es": "Texto del botón", "type": "string", "default": "Ver más" }
+      }
+    }
+  }
+{% endschema %}

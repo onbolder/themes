@@ -1,0 +1,99 @@
+<article class="container product{% if product.has_dynamic_price %} product-with-dynamic-price{% endif %}">
+  <div id="product-images">
+    {% for image in product.images limit: 1 %}
+      <a id="main-image" href="{{ image | resize: '1200x' }}">
+        <img src="{{ image | resize: '800x' }}" alt="{{ product.model }}">
+      </a>
+    {% endfor %}
+
+    {% if product.image_count > 1 %}
+      <ul class="thumbs">
+        {% for image in product.images %}
+          <li>
+            <a class="product-asset{% for id in image.variant_ids %} image-for-variant-{{ id }}{% endfor %}" href="{{ image | resize: '1200x' }}" data-show-img="{{ image | resize: '800x' }}">
+              <img src="{{ image.thumbnail }}" alt="{{ product.model }}">
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <div class="product-main">
+    {% include_partial 'vendor-link' %}
+    <h1>{{ product.model }}</h1>
+    {% if widgets.favorites.enabled %}
+      <a class="fave-icon" data-product-id="{{ product.id }}" href="#"></a>
+    {% endif %}
+
+    <div class="product-price">
+      {% unit_price %}
+      {% if product.sale_price and product.sale_price_ends_at %}
+        {% sale_price_countdown_for product %}
+      {% endif %}
+    </div>
+
+    {% stock_status %}
+    {% promotions_for product %}
+    {% add_to_cart %}
+
+    {% if product.cart_quantity_multiple > 1 %}
+      <p class="muted">{{ 'product.multiple' | t: units: product.cart_quantity_multiple }}</p>
+    {% endif %}
+
+    {% if product.has_valid_volume_discount and product.volume_discount.tiers.size > 1 %}
+      <div class="vol-discount-for-product-{{ product.id }}">
+        {% volume_discount_table_for product.volume_discount %}
+      </div>
+    {% endif %}
+
+    {% shipping_calculator %}
+
+    {% if product.translated_description != empty %}
+      <div class="entry">{{ product.translated_description | format_text }}</div>
+    {% endif %}
+
+    {% if product.has_attributes %}
+      <details class="disclosure">
+        <summary>{{ 'product.attributes' | t }}</summary>
+        <ul>
+          {% for field in product.attributes.present %}
+            <li><span class="muted">{{ field.name }}</span> <span>{{ field.value }}</span></li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+
+    {% if product.has_files %}
+      <details class="disclosure">
+        <summary>{{ 'product.files' | t }}</summary>
+        <ul>
+          {% for file in product.files %}
+            <li><a href="{{ file.url }}" target="_blank" rel="noopener" title="{{ file.description }}">{{ file.title }}</a> ({{ file.human_size }})</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+
+  </div>
+</article>
+
+{% if product.has_relations %}
+  {% include_partial 'relations' %}
+{% endif %}
+{% if product.has_similar_products %}
+  {% include_partial 'product-row' with heading:'product.similar', items:product.similar_products %}
+{% endif %}
+{% if product.has_related_products %}
+  {% include_partial 'product-row' with heading:'product.related', items:product.related_products %}
+{% endif %}
+
+<script>
+  Bolder.load('ProductImages', {
+    mainContainer: '#product-images',
+    bigImageContainer: '#main-image',
+    thumbSelector: '.product-asset',
+    enableZoom: true
+  });
+  Bolder.load('VariantImages', { imageSelector: '.product-asset' });
+</script>

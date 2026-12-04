@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "menu": "Menú",
+    "account": "Mi cuenta",
+    "delivery": "Despacho"
+  },
+  "titles": {
+    "search": "Buscar"
+  },
+  "links": {
+    "view_all": "Ver todo",
+    "view_products": "Ver productos",
+    "view_more": "Ver más"
+  },
+  "footer": {
+    "contact": "Contacto",
+    "follow": "Síguenos"
+  },
+  "sort": {
+    "label": "Ordenar por",
+    "relevance": "Relevancia",
+    "name": "Nombre",
+    "price_asc": "Precio: menor a mayor",
+    "price_desc": "Precio: mayor a menor"
+  },
+  "products": {
+    "none": "No hay productos disponibles."
+  },
+  "product": {
+    "attributes": "Características",
+    "files": "Archivos",
+    "similar": "Otros clientes también vieron",
+    "related": "También te podría interesar",
+    "multiple": "Este producto se vende de a %{units} unidades"
+  },
+  "not_found": {
+    "title": "Página no encontrada",
+    "body": "El enlace que seguiste no existe."
+  },
+  "maintenance": {
+    "message": "Estamos actualizando nuestro sitio. ¡Vuelve en un rato!"
+  }
+}

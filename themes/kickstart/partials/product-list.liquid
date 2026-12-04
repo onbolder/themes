@@ -1,0 +1,12 @@
+{% paginate products %}
+  {% if paginated_list.size == 0 %}
+    <p>{{ 'products.none' | t }}</p>
+  {% else %}
+    <div class="products product-grid">
+      {% for product in paginated_list %}
+        {% include_partial 'product-card' %}
+      {% endfor %}
+    </div>
+    {{ paginated_list | pagination }}
+  {% endif %}
+{% endpaginate %}

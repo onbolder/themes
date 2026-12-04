@@ -1,0 +1,25 @@
+<section class="section container split{% if section.image_position == 'right' %} reverse{% endif %}">
+  {% if section.image_url != blank %}
+    <img src="{{ section.image_url | asset_url }}" alt="{{ section.title | escape }}" loading="lazy">
+  {% endif %}
+  <div>
+    {% include_partial 'section-text' with title:section.title, text:section.text, link_url:section.link_url, link_text:section.link_text %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Image and text",
+      "name_es": "Imagen y texto",
+      "options": {
+        "image_url": { "label": "Image", "label_es": "Imagen", "type": "theme_asset_url" },
+        "image_position": { "label": "Image position", "label_es": "Posición de la imagen", "default": "left", "options": { "left": "Izquierda", "right": "Derecha" } },
+        "title": { "label": "Title", "label_es": "Título", "type": "string" },
+        "text": { "label": "Text", "label_es": "Texto", "type": "textarea" },
+        "link_url": { "label": "Button URL", "label_es": "URL del botón", "type": "string" },
+        "link_text": { "label": "Button text", "label_es": "Texto del botón", "type": "string", "default": "Ver más" }
+      }
+    }
+  }
+{% endschema %}

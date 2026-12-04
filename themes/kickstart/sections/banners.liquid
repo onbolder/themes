@@ -1,0 +1,27 @@
+{% assign gallery = galleries[section.gallery_name] %}
+{% if gallery %}
+  <section class="section container">
+    {% if section.title != blank %}<h2>{{ section.title | t }}</h2>{% endif %}
+    <div class="banners">
+      {% for item in gallery.items %}
+        <a class="banner" {% if item.url != blank %}href="{{ item.url }}" target="{{ item.target }}"{% if item.target == '_blank' %} rel="noopener"{% endif %}{% endif %}>
+          <img src="{{ item.image.original }}" alt="{{ item.title | default: item.image.file_name | escape }}" loading="lazy">
+          {% if item.title != blank %}<span>{{ item.title | t }}</span>{% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Banners",
+      "name_es": "Banners",
+      "options": {
+        "gallery_name": { "label": "Gallery", "label_es": "Galería", "type": "gallery_slug" },
+        "title": { "label": "Title", "label_es": "Título", "type": "string" }
+      }
+    }
+  }
+{% endschema %}

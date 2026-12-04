@@ -5,6 +5,7 @@ Starter themes for [Bolder](https://onbolder.com) hosted storefronts. All of the
 | Theme | Description |
 |-------|-------------|
 | [`blank`](themes/blank) | A minimal theme that renders every page, meant to be built on. |
+| [`kickstart`](themes/kickstart) | A complete online shop with home sections, ready to restyle. |
 
 ## Start a project
 
@@ -15,6 +16,8 @@ npm install -g bolder-cli
 bolder login
 bolder new my-theme --from https://github.com/onbolder/themes --path themes/blank
 ```
+
+Use `--path themes/kickstart` to start from a complete shop instead.
 
 Later, bring in the theme's updates without losing your changes:
 

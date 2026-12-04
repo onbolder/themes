@@ -1,0 +1,17 @@
+<div class="product-item{% if product.has_dynamic_price %} product-with-dynamic-price{% endif %}" data-product-id="{{ product.id }}">
+  <a class="product-image" href="{{ product.url }}">
+    {% if product.first_image %}
+      <img src="{{ product.first_image | resize: '600x' }}" alt="{{ product.model }}" loading="lazy">
+    {% endif %}
+    {% if product.has_savings %}<span class="badge">{{ product.savings_percentage }}</span>{% endif %}
+    {% if product.any_available == false %}<span class="badge badge-muted">{{ 'products.sold_out' | t }}</span>{% endif %}
+  </a>
+
+  {% include_partial 'vendor-link' %}
+  <h3 class="product-name"><a class="product-link" href="{{ product.url }}">{{ product.model }}</a></h3>
+  {% unit_price_for product %}
+
+  {% if theme.add_to_cart_in_lists %}
+    {% add_to_cart_no_variants_for product %}
+  {% endif %}
+</div>

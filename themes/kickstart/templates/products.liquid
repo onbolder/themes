@@ -1,0 +1,41 @@
+<div class="container">
+  <h1>
+    {% if resource %}
+      {{ resource.name }}{% if subresource %} / {{ subresource.name }}{% endif %}
+    {% elsif query %}
+      {{ 'titles.search_results_for' | t }} {{ query | escape }}
+    {% else %}
+      {{ 'titles.products' | t }}
+    {% endif %}
+  </h1>
+
+  {% if collection and collection.body != blank %}
+    <div class="intro">{{ collection.body }}</div>
+  {% endif %}
+
+  <div class="toolbar">
+    {% if view.show_categories %}
+      <ul class="categories">
+        {% for type in shop.product_types.nonempty %}
+          <li class="{% if product_type == type %}current{% endif %}"><a href="{{ type.url }}">{{ type.name }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form class="sort" action="{{ path_prefix }}/search">
+      {% if query %}<input type="hidden" name="q" value="{{ query | escape }}">{% endif %}
+      {% if collection %}<input type="hidden" name="collections" value="{{ collection.slug }}">{% endif %}
+      {% if product_type %}<input type="hidden" name="product_types" value="{{ product_type.slug }}">{% endif %}
+      {% if vendor %}<input type="hidden" name="vendors" value="{{ vendor.slug }}">{% endif %}
+
+      <select name="sort" aria-label="{{ 'sort.label' | t }}" onchange="this.form.submit()">
+        <option value="">{{ 'sort.relevance' | t }}</option>
+        <option value="title.asc" {% if params.sort == 'title.asc' %}selected{% endif %}>{{ 'sort.name' | t }}</option>
+        <option value="price.asc" {% if params.sort == 'price.asc' %}selected{% endif %}>{{ 'sort.price_asc' | t }}</option>
+        <option value="price.desc" {% if params.sort == 'price.desc' %}selected{% endif %}>{{ 'sort.price_desc' | t }}</option>
+      </select>
+    </form>
+  </div>
+
+  {% include_partial 'product-list' %}
+</div>

@@ -1,0 +1,99 @@
+---
+  name: Kickstart
+  structure: v2
+
+  supported_widgets:
+    - supernav
+    - infobar
+    - delivery_setup          # needs .delivery-setup-toggle
+    - live_search             # needs #search-input
+    - favorites               # needs data-product-id
+    - compare_products_picker # needs data-product-id
+    - active_user_menu        # needs .login-icon
+
+  options:
+    theme:
+      show_vendor_name:
+        label: Show vendor name
+        label_es: Mostrar marca de productos
+        type: boolean
+        default: true
+      add_to_cart_in_lists:
+        label: Add to cart from product lists
+        label_es: Agregar al carro desde las listas
+        type: boolean
+        default: false
+
+    header:
+      menu:
+        label: Navigation menu
+        label_es: Menú de navegación
+        type: menu_slug
+        default: main
+
+    footer:
+      menu:
+        label: Menu
+        label_es: Menú
+        type: menu_slug
+        default: footer
+      contact_email:
+        label: Email
+        label_es: Email
+        type: string
+      contact_phone:
+        label: Phone number
+        label_es: Teléfono
+        type: string
+      address:
+        label: Address
+        label_es: Dirección
+        type: string
+      instagram_account:
+        label: Instagram user
+        label_es: Usuario Instagram
+        type: string
+      facebook_page:
+        label: Facebook page
+        label_es: Página Facebook
+        type: string
+      whatsapp_number:
+        label: Whatsapp number (digits only)
+        label_es: Número Whatsapp (solo dígitos)
+        type: string
+
+    views:
+      products:
+        show_categories:
+          label: Show category links
+          label_es: Mostrar categorías
+          type: boolean
+          default: true
+
+  defaults:
+    theme:
+      show_vendor_name: true
+      add_to_cart_in_lists: false
+    header:
+      menu: main
+    footer:
+      menu: footer
+    views:
+      products:
+        show_categories: true
+    sections:
+      home:
+        - name: main-gallery
+          options:
+            gallery_name: welcome
+        - name: banners
+          options:
+            gallery_name: categories
+        - name: product-list
+          options:
+            collection_name: featured
+            num_items: 8
+        - name: subscribe
+          options:
+            title: Suscríbete a nuestro newsletter
+            description: Inscríbete para recibir ofertas y novedades de productos.

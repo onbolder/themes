@@ -1,0 +1,3 @@
+{% if theme.show_vendor_name and product.vendor.name != shop.name %}
+  <a class="product-vendor" href="{{ product.vendor.url }}">{{ product.vendor.name }}</a>
+{% endif %}

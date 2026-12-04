@@ -1,0 +1,43 @@
+<header class="site-header">
+  <div class="container">
+    <button class="menu-toggle" popovertarget="site-menu" aria-label="{{ 'nav.menu' | t }}">&#9776;</button>
+
+    <a class="logo" href="{{ root_path }}">
+      {% if shop.logo %}<img src="{{ shop.logo }}" alt="{{ shop.name }}">{% else %}{{ shop.name }}{% endif %}
+    </a>
+
+    <nav id="site-menu" class="site-menu" popover>
+      <ul>
+        {% for link in menus[header.menu].links %}
+          <li class="{{ 'current' | if_current_page: link }}">
+            <a href="{{ link.url }}" target="{{ link.target }}">{{ link.title }}</a>
+            {% if link.has_submenu %}
+              <ul>
+                {% for sublink in link.submenu.links %}
+                  <li><a href="{{ sublink.url }}" target="{{ sublink.target }}">{{ sublink.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <form class="search" action="{{ path_prefix }}/search" toolname="search_products" tooldescription="Search this shop's product catalog by keyword">
+      <input type="search" name="q" id="search-input" value="{{ query }}" placeholder="{{ 'titles.search' | t }}" aria-label="{{ 'titles.search' | t }}">
+      {% if search_settings.live_search_enabled and search_settings.live_search_version == 'v2' %}
+        <div id="search-popover"></div>
+      {% endif %}
+    </form>
+
+    <div class="header-links">
+      {% if widgets.delivery_setup.enabled %}
+        <a class="delivery-setup-toggle" href="#">{{ 'nav.delivery' | t }}</a>
+      {% endif %}
+      {% if addons.buyer_console or addons.wholesale_store or addons.subscription_products %}
+        <a class="login-icon" href="{{ path_prefix }}/customer">{{ 'nav.account' | t }}</a>
+      {% endif %}
+      <a class="cart-link" href="{{ path_prefix }}/cart">{{ 'titles.cart' | t }} <span id="cart-units" style="display:none"></span></a>
+    </div>
+  </div>
+</header>

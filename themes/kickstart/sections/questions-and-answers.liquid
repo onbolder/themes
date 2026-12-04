@@ -1,0 +1,30 @@
+<section class="section container narrow questions">
+  {% if section.title != blank %}<h2>{{ section.title | t }}</h2>{% endif %}
+  {% for entry in section.questions %}
+    <details>
+      <summary>{{ entry.question }}</summary>
+      <div class="entry">{{ entry.answer | format_text }}</div>
+    </details>
+  {% endfor %}
+</section>
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Questions and answers",
+      "name_es": "Preguntas y respuestas",
+      "options": {
+        "title": { "label": "Title", "label_es": "Título", "type": "string", "default": "Preguntas y respuestas" },
+        "questions": {
+          "label": "Questions",
+          "label_es": "Preguntas",
+          "type": "array",
+          "properties": {
+            "question": { "label": "Question", "label_es": "Pregunta", "type": "string" },
+            "answer": { "label": "Answer", "label_es": "Respuesta", "type": "textarea" }
+          }
+        }
+      }
+    }
+  }
+{% endschema %}

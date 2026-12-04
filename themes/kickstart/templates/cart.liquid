@@ -1,0 +1,13 @@
+<div class="container">
+  <h1>{{ 'titles.cart' | t }}</h1>
+  {% if cart.units > 0 %}
+    {% dynamic_cart_table %}
+  {% else %}
+    <p>{{ 'orders.messages.empty_cart' | t }}</p>
+    <a class="button" href="{{ path_prefix }}/products">{{ 'links.view_products' | t }}</a>
+  {% endif %}
+</div>
+
+{% if cart.units > 0 and related_products_to_just_added %}
+  {% include_partial 'product-row' with heading:'orders.messages.you_might_be_interested', items:related_products_to_just_added %}
+{% endif %}

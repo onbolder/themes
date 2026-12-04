@@ -1,0 +1,18 @@
+<div class="container">
+  <h1>
+    {% if search_term %}
+      {{ 'titles.search_results_for' | t }} {{ search_term | escape }}
+    {% else %}
+      {{ 'titles.blog' | t }}
+    {% endif %}
+  </h1>
+
+  {% paginate posts by 12 %}
+    <div class="post-grid">
+      {% for post in paginated_list %}
+        {% include_partial 'post-card' %}
+      {% endfor %}
+    </div>
+    {{ paginated_list | pagination }}
+  {% endpaginate %}
+</div>

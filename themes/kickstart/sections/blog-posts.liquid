@@ -1,0 +1,28 @@
+{% assign source = blog %}
+{% if section.category != blank %}{% assign source = blog[section.category] %}{% endif %}
+{% assign num_posts = section.num_posts | default: 3 | plus: 0 %}
+
+<section class="section container">
+  {% if section.title != blank %}<h2>{{ section.title | t }}</h2>{% endif %}
+  {% paginate source.posts by num_posts %}
+    <div class="post-grid">
+      {% for post in paginated_list %}
+        {% include_partial 'post-card' %}
+      {% endfor %}
+    </div>
+  {% endpaginate %}
+</section>
+
+{% schema %}
+  {
+    "settings": {
+      "name": "Blog posts",
+      "name_es": "Noticias del blog",
+      "options": {
+        "title": { "label": "Title", "label_es": "Título", "type": "string", "default": "Noticias" },
+        "category": { "label": "Category", "label_es": "Categoría", "type": "post_tag_slug", "blank_option": "No filtrar" },
+        "num_posts": { "label": "Number of posts", "label_es": "Número de posts", "type": "integer", "default": 3, "min": 1, "max": 12 }
+      }
+    }
+  }
+{% endschema %}

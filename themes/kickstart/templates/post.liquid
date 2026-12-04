@@ -1,0 +1,18 @@
+<article class="container narrow">
+  {% if post.has_cover_image %}
+    <img class="cover" src="{{ post.cover_image | resize: '1200x' }}" alt="">
+  {% endif %}
+  <h1>{{ post.title }}</h1>
+  <p class="muted">{{ post.published_on | date: '%d/%m/%Y' }}</p>
+  <div class="entry">{{ post.body }}</div>
+
+  <nav class="post-nav">
+    {% if post.previous %}<a href="{{ post.previous.url }}">&larr; {{ post.previous.title }}</a>{% endif %}
+    <a href="{{ path_prefix }}/blog">{{ 'titles.blog' | t }}</a>
+    {% if post.next %}<a href="{{ post.next.url }}">{{ post.next.title }} &rarr;</a>{% endif %}
+  </nav>
+</article>
+
+{% if post.has_relations %}
+  {% include_partial 'relations' %}
+{% endif %}

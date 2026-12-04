@@ -1,0 +1,11 @@
+<article class="container narrow">
+  <h1>{{ form.title }}</h1>
+
+  {% if form.sent %}
+    <p>{{ form.success_message | default: 'forms.messages.sent' | t }}</p>
+  {% else %}
+    <div class="entry">{{ form.body }}</div>
+    {% contact_form_fields %}
+    <script>Bolder.load('RutFormatter', { selector: '.rut-input' });</script>
+  {% endif %}
+</article>
