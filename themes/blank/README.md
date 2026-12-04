@@ -19,7 +19,7 @@ The home page (`templates/home.liquid`) is made of partials:
 theme.yml                  name, and `structure: v2`
 layouts/default.liquid     wraps every page (more layouts below)
 templates/<page>.liquid    one file per kind of page (table below)
-sections/<name>.liquid     blocks placed per page from the theme settings ({% render_sections %})
+sections/<name>.liquid     blocks placed per page from the theme settings
 partials/<name>.liquid     reusable snippets: {% include_partial 'name' %}
 data/<name>.json|yml       data for templates: {{ data.<name> }}
 locales/<lang>.json        translations: {{ 'titles.cart' | t }}
@@ -44,7 +44,7 @@ Keep only the templates for the pages your shop uses: a page without a template 
 
 ## Layouts
 
-`layouts/default.liquid` wraps every page. It must print `{{ content_for_layout }}`, and include `{% bolder_header 'v2' %}` inside `<head>` and `{% bolder_footer 'v2' %}` before `</body>` (they load the cart, checkout and platform scripts).
+`layouts/default.liquid` wraps every page. It must call `{% render_content %}`, which prints the page's template and its sections, and include `{% bolder_header 'v2' %}` inside `<head>` and `{% bolder_footer 'v2' %}` before `</body>` (they load the cart, checkout and platform scripts).
 
 A page uses the first layout that exists, in this order:
 
