@@ -1,0 +1,10 @@
+<article>
+  <h1>{{ form.title }}</h1>
+  <div>{{ form.body }}</div>
+
+  {% if form.sent %}
+    <p>{{ form.success_message }}</p>
+  {% else %}
+    {% embed_form %}
+  {% endif %}
+</article>

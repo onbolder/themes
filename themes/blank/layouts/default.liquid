@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ shop.default_locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% current_description %}">
+  <title>{% current_title %} - {{ shop.name }}</title>
+  {{ 'css/style.css' | public_url | stylesheet_tag }}
+  {% bolder_header 'v2' %}
+</head>
+<body id="{{ template }}">
+
+  <header>
+    <a href="/">{% if shop.logo %}<img src="{{ shop.logo }}" alt="{{ shop.name }}">{% else %}{{ shop.name }}{% endif %}</a>
+    <nav>
+      {% for link in menus.main.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <a href="/cart">{{ 'titles.cart' | t }} <span id="cart-units" style="display:none"></span></a>
+  </header>
+
+  <main>
+    {{ content_for_layout }}
+  </main>
+
+  <footer>
+    <p>&copy; {{ shop.name }}</p>
+  </footer>
+
+  {% bolder_footer 'v2' %}
+  <script>Bolder.load('CartUnits');</script>
+</body>
+</html>

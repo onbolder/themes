@@ -1,0 +1,35 @@
+{
+  "titles": {
+    "cart": "Cart",
+    "compare": "Compare products",
+    "not_found": "Page not found",
+    "products": "Products",
+    "collections": "Collections"
+  },
+  "links": {
+    "home": "Back to home",
+    "all_products": "View all products"
+  },
+  "home": {
+    "no_products": "No products yet. Add some in the Bolder admin and they will show up here."
+  },
+  "welcome": {
+    "title": "Your store is up and running",
+    "intro": "This is Blank, a minimal theme meant to be built on. Everything you see here is yours to change.",
+    "cli_title": "1. Work locally",
+    "cli_text": "Install the Bolder CLI and get the theme on your computer (pick \"Hosted theme\", then your existing theme):",
+    "cli_publish": "When the preview looks right, make it live with",
+    "files_title": "2. Know the files",
+    "files_layout": "wraps every page",
+    "files_home": "is this page",
+    "files_partials": "holds reusable blocks",
+    "files_css": "has the styles",
+    "files_locales": "has the translations",
+    "docs_title": "3. Read the docs",
+    "docs_themes": "Building themes",
+    "docs_structure": "Theme structure",
+    "docs_drops": "Liquid objects",
+    "docs_cli": "Bolder CLI",
+    "remove": "To remove this message, delete this line from templates/home.liquid:"
+  }
+}

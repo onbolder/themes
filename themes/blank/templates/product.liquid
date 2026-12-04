@@ -1,0 +1,13 @@
+<article class="product">
+  <div>
+    {% if product.first_image %}<img src="{{ product.first_image.large }}" alt="{{ product.title }}">{% endif %}
+  </div>
+
+  <div>
+    <h1>{{ product.title }}</h1>
+    {% unit_price %}
+    {% add_to_cart %}
+    {% stock_status %}
+    <div>{{ product.description }}</div>
+  </div>
+</article>

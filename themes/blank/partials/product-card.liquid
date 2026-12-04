@@ -1,0 +1,7 @@
+<li class="product-card">
+  <a href="{{ product.url }}">
+    {% if product.first_image %}<img src="{{ product.first_image.medium }}" alt="{{ product.title }}" loading="lazy">{% endif %}
+    <span>{{ product.title }}</span>
+    {% unit_price_for product %}
+  </a>
+</li>

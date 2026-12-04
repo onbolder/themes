@@ -1,0 +1,16 @@
+<section>
+  <h2>{{ 'titles.products' | t }}</h2>
+
+  {% paginate all_products by 8 %}
+    {% if paginated_list.size > 0 %}
+      <ul class="product-grid">
+        {% for product in paginated_list %}
+          {% include_partial 'product-card' %}
+        {% endfor %}
+      </ul>
+      <p><a href="/products">{{ 'links.all_products' | t }}</a></p>
+    {% else %}
+      <p>{{ 'home.no_products' | t }}</p>
+    {% endif %}
+  {% endpaginate %}
+</section>

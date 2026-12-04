@@ -1,0 +1,35 @@
+{
+  "titles": {
+    "cart": "Carro",
+    "compare": "Comparar productos",
+    "not_found": "Página no encontrada",
+    "products": "Productos",
+    "collections": "Colecciones"
+  },
+  "links": {
+    "home": "Volver al inicio",
+    "all_products": "Ver todos los productos"
+  },
+  "home": {
+    "no_products": "Aún no hay productos. Agrégalos en el panel de Bolder y aparecerán aquí."
+  },
+  "welcome": {
+    "title": "Tu tienda ya está funcionando",
+    "intro": "Este es Blank, un tema mínimo para construir encima. Todo lo que ves aquí lo puedes cambiar.",
+    "cli_title": "1. Trabaja en tu computador",
+    "cli_text": "Instala la CLI de Bolder y descarga el tema (elige \"Hosted theme\" y luego tu tema existente):",
+    "cli_publish": "Cuando la vista previa esté lista, publícala con",
+    "files_title": "2. Conoce los archivos",
+    "files_layout": "envuelve todas las páginas",
+    "files_home": "es esta página",
+    "files_partials": "tiene bloques reutilizables",
+    "files_css": "tiene los estilos",
+    "files_locales": "tiene las traducciones",
+    "docs_title": "3. Lee la documentación",
+    "docs_themes": "Cómo crear temas",
+    "docs_structure": "Estructura de un tema",
+    "docs_drops": "Objetos Liquid",
+    "docs_cli": "CLI de Bolder",
+    "remove": "Para quitar este mensaje, borra esta línea de templates/home.liquid:"
+  }
+}

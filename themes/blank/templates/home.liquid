@@ -1,0 +1,6 @@
+{% include_partial 'welcome' %}
+
+{% if shop.description != blank %}<p>{{ shop.description }}</p>{% endif %}
+
+{% include_partial 'featured-products' %}
+{% include_partial 'collection-list' %}

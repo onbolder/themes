@@ -1,0 +1,43 @@
+{% comment %} Starter message: remove its include_partial in templates/home.liquid, then delete this file. {% endcomment %}
+<section class="welcome">
+  <h1>{{ 'welcome.title' | t }}</h1>
+  <p>{{ 'welcome.intro' | t }}</p>
+
+  <div class="welcome-steps">
+    <div>
+      <h2>{{ 'welcome.cli_title' | t }}</h2>
+      <p>{{ 'welcome.cli_text' | t }}</p>
+<pre><code>npm install -g bolder-cli
+bolder login
+bolder shops use
+bolder new my-theme
+cd my-theme
+bolder dev
+bolder watch</code></pre>
+      <p>{{ 'welcome.cli_publish' | t }} <code>bolder publish</code></p>
+    </div>
+
+    <div>
+      <h2>{{ 'welcome.files_title' | t }}</h2>
+      <ul>
+        <li><code>layouts/default.liquid</code> {{ 'welcome.files_layout' | t }}</li>
+        <li><code>templates/home.liquid</code> {{ 'welcome.files_home' | t }}</li>
+        <li><code>partials/</code> {{ 'welcome.files_partials' | t }}</li>
+        <li><code>public/css/style.css</code> {{ 'welcome.files_css' | t }}</li>
+        <li><code>locales/</code> {{ 'welcome.files_locales' | t }}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>{{ 'welcome.docs_title' | t }}</h2>
+      <ul>
+        <li><a href="https://developers.onbolder.com/frontend/themes">{{ 'welcome.docs_themes' | t }}</a></li>
+        <li><a href="https://developers.onbolder.com/frontend/themes/structure">{{ 'welcome.docs_structure' | t }}</a></li>
+        <li><a href="https://developers.onbolder.com/frontend/themes/drops">{{ 'welcome.docs_drops' | t }}</a></li>
+        <li><a href="https://developers.onbolder.com/cli">{{ 'welcome.docs_cli' | t }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="welcome-remove">{{ 'welcome.remove' | t }} <code>&#123;% include_partial 'welcome' %&#125;</code></p>
+</section>

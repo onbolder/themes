@@ -1,0 +1,9 @@
+{% paginate products by 20 %}
+  <ul class="product-grid">
+    {% for product in paginated_list %}
+      {% include_partial 'product-card' %}
+    {% endfor %}
+  </ul>
+
+  {{ paginated_list | pagination }}
+{% endpaginate %}
